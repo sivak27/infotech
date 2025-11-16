@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InfoClear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --color-background: #050810;
+        --color-primary: #00D1FF;
+        --color-secondary: #FF00C7;
+        --color-tertiary: #4d00ff;
+        --color-text-base: #E0E0E0;
+        --color-text-muted: #8F8FA1;
+        --color-surface: rgba(10, 20, 40, 0.5);
+        --color-border: rgba(0, 209, 255, 0.3);
+        --glow-primary: 0 0 8px var(--color-primary), 0 0 16px var(--color-primary);
+        --glow-secondary: 0 0 8px var(--color-secondary), 0 0 16px var(--color-secondary);
+        --gradient-primary: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+      }
+      body {
+        font-family: 'Roboto', sans-serif;
+        background-color: var(--color-background);
+        color: var(--color-text-base);
+        overflow: hidden;
+        background-image:
+            radial-gradient(ellipse at center, rgba(10, 20, 40, 0) 0%, var(--color-background) 80%);
+      }
+      .font-orbitron {
+        font-family: 'Roboto', sans-serif;
+      }
+      .font-mono {
+        font-family: 'Roboto', sans-serif;
+      }
+      .text-glow-primary {
+        text-shadow: var(--glow-primary);
+      }
+      .text-glow-secondary {
+        text-shadow: var(--glow-secondary);
+      }
+      .drop-shadow-glow-primary {
+        filter: drop-shadow(0 0 8px var(--color-primary));
+      }
+
+      /* Background Effects */
+      #background-layers {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+       #background-text {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        overflow: hidden;
+      }
+      #background-text::before {
+        content: 'data:stream/start...011010010110111001100110011011110110001101101100011001010110000101110010...running diagnostics...node_734 connection stable...packet_loss:0%...latency:12ms...security_protocol:active...cipher:aes-256-gcm...auth_key:verified...session_id:8f9a2b5c-d63e-4f7a-8b1c-9e0a3d7f6b8c...user_agent:gecko/20100101 firefox/128.0...platform:linux x86_64...timezone:utc...language:en-us...referrer:null...cookie_policy:strict...dnt:1...gpu:nvidia_rtx_4090...driver:555.42.02...vram:24gb...cpu:amd_ryzen_9_7950x...cores:16...threads:32...ram:64gb_ddr5...speed:6000mhz...storage:nvme_gen4_2tb...read_speed:7gb/s...write_speed:6gb/s...network:fiber_1gbps...ip:redacted...host:gemini.google.com...status:200_ok...response_time:8ms...content_type:application/json...charset:utf-8...cache_control:no-cache...expires:0...server:gws...x_frame_options:sameorigin...x_content_type_options:nosniff...strict_transport_security:max-age=31536000...report_to:{"group":"network-errors","max_age":2592000,"endpoints":[{"url":"https://csp.withgoogle.com/csp/gws/network-error"}]}...cross_origin_opener_policy:same-origin-allow-popups...permissions_policy:camera=(),microphone=(),geolocation=()...accept_ch:sec-ch-ua-arch,sec-ch-ua-bitness,sec-ch-ua-full-version,sec-ch-ua-full-version-list,sec-ch-ua-mobile,sec-ch-ua-model,sec-ch-ua-platform,sec-ch-ua-platform-version...alt_svc:h3=":443"; ma=2592000,h3-29=":443"; ma=2592000...transfer_encoding:chunked...date:tue, 23 jul 2024 10:00:00 gmt...end_of_stream...re-initializing...data:stream/start...011010010110111001100110011011110110001101101100011001010110000101110010...running diagnostics...node_734 connection stable...packet_loss:0%...latency:12ms...security_protocol:active...cipher:aes-256-gcm...auth_key:verified...session_id:8f9a2b5c-d63e-4f7a-8b1c-9e0a3d7f6b8c...user_agent:gecko/20100101 firefox/128.0...platform:linux x86_64...timezone:utc...language:en-us...referrer:null...cookie_policy:strict...dnt:1...gpu:nvidia_rtx_4090...driver:555.42.02...vram:24gb...cpu:amd_ryzen_9_7950x...cores:16...threads:32...ram:64gb_ddr5...speed:6000mhz...storage:nvme_gen4_2tb...read_speed:7gb/s...write_speed:6gb/s...network:fiber_1gbps...ip:redacted...host:gemini.google.com...status:200_ok...response_time:8ms...content_type:application/json...charset:utf-8...cache_control:no-cache...expires:0...server:gws...x_frame_options:sameorigin...x_content_type_options:nosniff...strict_transport_security:max-age=31536000...report_to:{"group":"network-errors","max_age":2592000,"endpoints":[{"url":"https://csp.withgoogle.com/csp/gws/network-error"}]}...cross_origin_opener_policy:same-origin-allow-popups...permissions_policy:camera=(),microphone=(),geolocation=()...accept_ch:sec-ch-ua-arch,sec-ch-ua-bitness,sec-ch-ua-full-version,sec-ch-ua-full-version-list,sec-ch-ua-mobile,sec-ch-ua-model,sec-ch-ua-platform,sec-ch-ua-platform-version...alt_svc:h3=":443"; ma=2592000,h3-29=":443"; ma=2592000...transfer_encoding:chunked...date:tue, 23 jul 2024 10:00:00 gmt...end_of_stream...re-initializing...';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        font-family: 'Roboto', monospace;
+        color: rgba(0, 209, 255, 0.05);
+        font-size: 14px;
+        line-height: 1.5;
+        white-space: pre;
+        word-break: break-all;
+        animation: scroll-text 180s linear infinite;
+        will-change: transform;
+      }
+      .bg-grid-animated {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(0, 209, 255, 0.1) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(0, 209, 255, 0.1) 1px, transparent 1px);
+        background-size: 50px 50px;
+        animation: pan-grid 90s linear infinite;
+      }
+       .bg-particles {
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(circle at 20% 20%, rgba(0, 209, 255, 0.2), transparent 15%),
+          radial-gradient(circle at 80% 30%, rgba(255, 0, 199, 0.15), transparent 15%),
+          radial-gradient(circle at 50% 70%, rgba(77, 0, 255, 0.2), transparent 12%);
+        animation: float-particles 120s linear infinite;
+      }
+      #scanline-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 100;
+        pointer-events: none;
+        background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(255,255,255,0.03) 50%, rgba(0,0,0,0) 100%);
+        background-size: 100% 4px;
+        animation: scanline 10s linear infinite;
+      }
+      @keyframes scanline {
+        0% { background-position: 0 0; }
+        100% { background-position: 0 100vh; }
+      }
+      @keyframes pan-grid {
+        0% { background-position: 0 0; }
+        100% { background-position: 1500px 1500px; }
+      }
+       @keyframes scroll-text {
+        0% { transform: translateY(0%); }
+        100% { transform: translateY(-50%); }
+      }
+      @keyframes float-particles {
+        0% { transform: translate(0, 0); }
+        25% { transform: translate(20px, 40px); }
+        50% { transform: translate(-30px, -10px); }
+        75% { transform: translate(10px, -50px); }
+        100% { transform: translate(0, 0); }
+      }
+
+      /* Text Glitch Effect */
+      .glitch-wrapper {
+        position: relative;
+        cursor: pointer;
+      }
+      .glitch {
+        position: relative;
+        color: var(--color-text-base);
+        transition: text-shadow 0.3s ease;
+      }
+      .glitch-wrapper:hover .glitch {
+        text-shadow: var(--glow-primary);
+        animation: glitch-anim 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+      }
+      .glitch::before, .glitch::after {
+        content: attr(data-text);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--color-background);
+        overflow: hidden;
+      }
+      .glitch::before {
+        left: 2px;
+        text-shadow: -2px 0 var(--color-secondary);
+        animation: glitch-anim-2 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+      }
+      .glitch::after {
+        left: -2px;
+        text-shadow: -2px 0 var(--color-primary), 2px 2px var(--color-secondary);
+        animation: glitch-anim 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both infinite;
+      }
+      @keyframes glitch-anim { 0% { clip-path: inset(45% 0 50% 0); } 5% { clip-path: inset(65% 0 15% 0); } 10% { clip-path: inset(40% 0 42% 0); } /* ... (add more steps for complex glitch) ... */ 100% { clip-path: inset(70% 0 25% 0); } }
+      @keyframes glitch-anim-2 { 0% { clip-path: inset(85% 0 5% 0); } 5% { clip-path: inset(40% 0 55% 0); } /* ... */ 100% { clip-path: inset(20% 0 78% 0); } }
+
+
+      /* Prism Panel Styling */
+      .prism-panel {
+        background-color: var(--color-surface);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        position: relative;
+        clip-path: polygon(0% 15px, 15px 0%, calc(100% - 15px) 0%, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0% calc(100% - 15px));
+        padding: 2px; /* For the border gradient */
+      }
+      .prism-panel::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--gradient-primary);
+        z-index: -2;
+        clip-path: polygon(0% 15px, 15px 0%, calc(100% - 15px) 0%, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0% calc(100% - 15px));
+        animation: pulse-border 5s infinite;
+        opacity: 0.4;
+      }
+      .prism-panel:hover::before {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+      .prism-panel-content {
+        background-color: var(--color-surface);
+        width: 100%;
+        height: 100%;
+        clip-path: polygon(0% 15px, 15px 0%, calc(100% - 15px) 0%, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0% calc(100% - 15px));
+      }
+      @keyframes pulse-border {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 1; }
+      }
+
+      /* Custom button styling */
+      .btn-primary {
+        background: transparent;
+        border: 1px solid var(--color-primary);
+        color: var(--color-primary);
+        clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-primary:hover {
+        background: var(--color-primary);
+        color: var(--color-background);
+        box-shadow: 0 0 15px var(--color-primary);
+      }
+      
+      /* Input styling */
+      .input-futuristic {
+        background-color: rgba(0,0,0,0.3);
+        border: 1px solid var(--color-border);
+        transition: all 0.3s ease;
+      }
+      .input-futuristic:focus {
+        border-color: var(--color-primary);
+        box-shadow: inset 0 0 8px rgba(0, 209, 255, 0.3);
+        outline: none;
+      }
+
+      /* Intro Animation */
+      .app-loading .animate-intro {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      .animate-intro {
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="background-text"></div>
+    <div id="root"></div>
+    <div id="scanline-overlay"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

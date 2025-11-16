@@ -1,0 +1,5 @@
+{
+  "name": "InfoClear",
+  "description": "An advanced AI-powered application to detect misinformation and fake news by analyzing text and images. It provides a detailed breakdown of potential red flags, a confidence score, and a clear verdict on the content's authenticity.",
+  "requestFramePermissions": []
+}

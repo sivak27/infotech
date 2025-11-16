@@ -1,0 +1,18 @@
+{
+  "projectName": "InfoClear",
+  "projectId": "IC",
+  "description": "An AI-powered information analysis and fact-checking application using Google Gemini",
+  "version": "0.0.1",
+  "framework": "react",
+  "buildTool": "vite",
+  "features": [
+    "Real-time fact checking",
+    "Image analysis",
+    "News integration",
+    "User authentication",
+    "Analysis history"
+  ],
+  "environment": {
+    "GEMINI_API_KEY": "Required for Google Gemini API"
+  }
+}
